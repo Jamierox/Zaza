@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zaza Palette Options</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Yellowtail&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"DM Sans",system-ui,sans-serif;background:#eee9e3;color:#222;line-height:1.5}
+  img{max-width:100%;display:block}
+  .intro{max-width:1100px;margin:0 auto;padding:40px 16px 8px}
+  .intro h1{font-family:Fraunces,serif;font-size:clamp(28px,4vw,40px)}
+  .intro p{max-width:65ch;margin-top:8px;color:#555}
+
+  /* ---------- one theme block ---------- */
+  .theme{background:var(--bg);color:var(--ink);margin:32px auto;max-width:1100px;border-radius:20px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.08)}
+  .label{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;padding:14px 24px;background:var(--surface);border-bottom:1px solid var(--line);font-size:14px}
+  .label b{font-family:Fraunces,serif;font-size:20px;color:var(--brand)}
+  .label span{color:var(--muted)}
+
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;gap:16px}
+  .logo{font-family:Fraunces,serif;font-weight:800;font-size:30px;letter-spacing:-.5px;color:var(--brand);position:relative;line-height:1}
+  .logo::before{content:"✦";position:absolute;left:50%;top:-14px;transform:translateX(-50%);font-size:14px;color:var(--gold)}
+  .links{display:flex;gap:22px;font-size:14px;font-weight:500}
+  .links a{color:var(--ink);text-decoration:none;opacity:.85}
+  .cart{font-size:14px;font-weight:700;background:var(--brand);color:var(--on-brand);padding:8px 14px;border-radius:999px}
+
+  .hero{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:center;padding:32px 24px 40px;background:var(--hero)}
+  .hero h2{font-family:Fraunces,serif;font-weight:600;font-size:clamp(34px,5.5vw,60px);line-height:1.02;letter-spacing:-1px}
+  .hero h2 em{font-style:normal;color:var(--brand-2)}
+  .script{font-family:Yellowtail,cursive;font-size:30px;color:var(--gold);margin-bottom:6px}
+  .hero p{margin:16px 0 24px;max-width:42ch;color:var(--muted);font-size:17px}
+  .btns{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:13px 22px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none}
+  .btn.primary{background:var(--brand);color:var(--on-brand)}
+  .btn.ghost{border:1.5px solid var(--ink);color:var(--ink)}
+  .bottles{display:flex;justify-content:center;align-items:flex-end;gap:0;min-height:260px}
+  .bottles img{width:32%;filter:drop-shadow(0 18px 18px rgba(0,0,0,.18))}
+  .bottles img:nth-child(2){width:40%;margin:0 -6%;position:relative;z-index:1}
+
+  .vibes{display:flex;gap:10px;flex-wrap:wrap;padding:0 24px 28px}
+  .chip{padding:7px 14px;border-radius:999px;font-size:13px;font-weight:500;background:var(--surface);border:1px solid var(--line)}
+
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:0 24px 32px}
+  /* stamp: perforated edge drawn by dots in the page colour over an accent frame */
+  .stamp{padding:7px;background:radial-gradient(circle,var(--bg) 3.6px,transparent 4.2px) -7px -7px/14px 14px,var(--acc);border-radius:2px}
+  .card{background:var(--card);padding:16px 16px 18px;height:100%}
+  .card .pic{background:var(--hero);aspect-ratio:1/1;display:grid;place-items:center;margin-bottom:12px}
+  .card .pic img{height:88%;width:auto;filter:drop-shadow(0 10px 10px rgba(0,0,0,.15))}
+  .col{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;font-weight:700;color:var(--acc)}
+  .card h3{font-family:Fraunces,serif;font-size:24px;font-weight:600;margin:2px 0 10px}
+  .bar{display:flex;align-items:center;gap:8px;font-size:12px;margin:5px 0}
+  .bar i{display:block;height:7px;border-radius:4px;background:var(--acc)}
+  .bar span{color:var(--muted)}
+  .row{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+  .price{font-weight:700}
+  .add{font-size:13px;font-weight:700;padding:8px 14px;border-radius:999px;background:var(--brand);color:var(--on-brand)}
+
+  .sw{display:flex;flex-wrap:wrap;gap:10px;padding:18px 24px 24px;border-top:1px solid var(--line);background:var(--surface)}
+  .sw div{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+  .sw div::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--c);border:1px solid rgba(0,0,0,.12)}
+
+  @media (max-width:760px){
+    .links{display:none}
+    .hero{grid-template-columns:1fr}
+    .cards{grid-template-columns:1fr 1fr}
+    .cards .stamp:nth-child(3){display:none}
+  }
+  @media (max-width:420px){ .cards{grid-template-columns:1fr} .cards .stamp:nth-child(3){display:block} }
+
+  /* ---------- palettes ---------- */
+  .a{--bg:#FAF6F0;--hero:#F1E7DA;--surface:#F5EEE5;--card:#FFFDF9;--ink:#2A1F1C;--muted:#6E5F58;--line:#E6D9C9;
+     --brand:#5E0F1B;--brand-2:#8E2A36;--on-brand:#FAF6F0;--gold:#B88D4E}
+  .b{--bg:#161112;--hero:#1F1718;--surface:#1C1516;--card:#241B1C;--ink:#F3EBE0;--muted:#B8A99C;--line:#3A2C2D;
+     --brand:#E7D3AE;--brand-2:#D9A0A6;--on-brand:#1A1213;--gold:#D6B67C}
+  .c{--bg:#FBF0E8;--hero:#F7DFD3;--surface:#F8E8DE;--card:#FFF8F3;--ink:#3A1E2C;--muted:#7A5866;--line:#EDD2C5;
+     --brand:#B5423B;--brand-2:#B5423B;--on-brand:#FFF8F3;--gold:#D98F2B}
+  /* collection accents per palette */
+  .a .her{--acc:#9C3B4A}.a .his{--acc:#24385E}.a .uni{--acc:#6B7B4B}.a .prive{--acc:#B9783A}
+  .b .her{--acc:#B0475A}.b .his{--acc:#5873A8}.b .uni{--acc:#8A9A62}.b .prive{--acc:#C98B48}
+  .c .her{--acc:#C2566B}.c .his{--acc:#3F5D8C}.c .uni{--acc:#7F8F4E}.c .prive{--acc:#E3A23B}
+</style>
+</head>
+<body>
+<header class="intro">
+  <h1>Pick a direction for Zaza</h1>
+  <p>Three palettes, each inspired by the brochure but refined for the web. They use the same layout and your real bottles. Look at them on your phone too. You can also mix and match (e.g. "A, but with C's accent colour").</p>
+</header>
+
+<!-- TEMPLATE repeated 3x via JS to keep the comparison identical -->
+<template id="tpl">
+  <div class="label"><b></b><span></span></div>
+  <nav class="nav">
+    <div class="logo">zaza</div>
+    <div class="links"><a href="#">Shop</a><a href="#">Find your vibe</a><a href="#">Gifting</a><a href="#">Our story</a></div>
+    <div class="cart">Bag · 2</div>
+  </nav>
+  <section class="hero">
+    <div>
+      <div class="script">Your Vibe. Bottled.</div>
+      <h2>A scent for every <em>version</em> of you.</h2>
+      <p>The soft, the bold, the delulu. 24 fragrances in 20, 50 and 100 ml, made for every mood.</p>
+      <div class="btns"><a class="btn primary" href="#">Shop all scents</a><a class="btn ghost" href="#">Take the vibe quiz</a></div>
+    </div>
+    <div class="bottles">
+      <img src="assets/img/products/delulu.webp" alt="Delulu">
+      <img src="assets/img/products/old-money.webp" alt="Old Money">
+      <img src="assets/img/products/wingman.webp" alt="Wingman">
+    </div>
+  </section>
+  <div class="vibes" style="padding-top:24px">
+    <span class="chip">🌸 Floral</span><span class="chip">🍋 Fresh</span><span class="chip">🍦 Gourmand</span><span class="chip">🪵 Woody</span><span class="chip">🔥 Warm &amp; Spicy</span>
+  </div>
+  <div class="cards">
+    <div class="stamp her"><div class="card">
+      <div class="pic"><img src="assets/img/products/gelato.webp" alt="Gelato"></div>
+      <div class="col">Her Era</div><h3>Gelato</h3>
+      <div class="bar"><i style="width:70%"></i><span>Pista</span></div>
+      <div class="bar"><i style="width:52%"></i><span>Hazelnut</span></div>
+      <div class="bar"><i style="width:38%"></i><span>Marshmallow</span></div>
+      <div class="row"><span class="price">from ₹—</span><span class="add">Add</span></div>
+    </div></div>
+    <div class="stamp his"><div class="card">
+      <div class="pic"><img src="assets/img/products/that-guy.webp" alt="That Guy"></div>
+      <div class="col">His Game</div><h3>That Guy</h3>
+      <div class="bar"><i style="width:70%"></i><span>Spicy</span></div>
+      <div class="bar"><i style="width:52%"></i><span>Woody</span></div>
+      <div class="bar"><i style="width:38%"></i><span>Aromatic</span></div>
+      <div class="row"><span class="price">from ₹—</span><span class="add">Add</span></div>
+    </div></div>
+    <div class="stamp prive"><div class="card">
+      <div class="pic"><img src="assets/img/products/brainrot.webp" alt="Brainrot"></div>
+      <div class="col">The Privé Edit</div><h3>Brainrot</h3>
+      <div class="bar"><i style="width:70%"></i><span>Airy Sweet</span></div>
+      <div class="bar"><i style="width:52%"></i><span>Woody</span></div>
+      <div class="bar"><i style="width:38%"></i><span>Amber</span></div>
+      <div class="row"><span class="price">₹— · 100 ml</span><span class="add">Add</span></div>
+    </div></div>
+  </div>
+  <div class="sw"></div>
+</template>
+
+<section class="theme a" data-name="A · Cabernet Atelier" data-desc="Light, warm, premium. The closest evolution of the brochure." data-sw="Cabernet #5E0F1B|Porcelain #FAF6F0|Sand #F1E7DA|Espresso #2A1F1C|Gold #B88D4E|Rosewood #9C3B4A|Midnight #24385E|Moss #6B7B4B|Amber #B9783A"></section>
+<section class="theme b" data-name="B · Velvet Night" data-desc="Dark and moody, evening luxe. Makes the bottles glow." data-sw="Noir #161112|Champagne #E7D3AE|Blush #D9A0A6|Ivory #F3EBE0|Gold #D6B67C|Rose #B0475A|Steel blue #5873A8|Olive #8A9A62|Copper #C98B48"></section>
+<section class="theme c" data-name="C · Rosé Sunset" data-desc="Warmer, younger, more playful. Leans into the Gen-Z names." data-sw="Brick rosé #B5423B|Peach cream #FBF0E8|Blush #F7DFD3|Plum #3A1E2C|Marigold #D98F2B|Pink #C2566B|Denim #3F5D8C|Olive #7F8F4E|Honey #E3A23B"></section>
+
+<script>
+  const tpl = document.getElementById('tpl');
+  document.querySelectorAll('.theme').forEach(t => {
+    t.appendChild(tpl.content.cloneNode(true));
+    t.querySelector('.label b').textContent = t.dataset.name;
+    t.querySelector('.label span').textContent = t.dataset.desc;
+    const sw = t.querySelector('.sw');
+    t.dataset.sw.split('|').forEach(s => {
+      const d = document.createElement('div');
+      d.style.setProperty('--c', s.match(/#\w+/)[0]); d.textContent = s; sw.appendChild(d);
+    });
+  });
+</script>
+</body>
+</html>
