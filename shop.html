@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop all fragrances · Zaza</title>
+<meta name="description" content="Shop all 24 Zaza fragrances. Filter by collection, vibe and occasion.">
+<meta name="theme-color" content="#5E0F1B">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Yellowtail&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/zaza.css">
+<script type="module" src="assets/js/pages/shop.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <div class="page-head">
+    <span class="eyebrow">The full wardrobe</span>
+    <h1 data-title>All fragrances</h1>
+    <p class="muted" data-sub style="margin-top:6px">20 ml ₹289 · 50 ml ₹549 · 100 ml ₹749 · Privé 100 ml ₹899</p>
+  </div>
+  <div class="filters">
+    <div class="row"><label>Collection</label><div class="chips scroll" data-f="c"></div></div>
+    <div class="row"><label>Vibe</label><div class="chips scroll" data-f="v"></div></div>
+    <div class="row" style="flex-wrap:wrap">
+      <label>Moment</label>
+      <select data-f="o" aria-label="Occasion"></select>
+      <select data-sort aria-label="Sort" style="margin-left:auto">
+        <option value="">Featured</option><option value="name">A–Z</option><option value="price">Price: low to high</option><option value="price-desc">Price: high to low</option>
+      </select>
+    </div>
+  </div>
+  <div class="result-bar"><span data-count></span><button class="chip" data-clear hidden>Clear filters ×</button></div>
+  <div class="grid g4" data-grid></div>
+  <div class="empty" data-empty hidden><p class="script">No match… yet</p><p>Try fewer filters, or <a href="quiz.html">take the quiz</a>.</p></div>
+</main>
+</body>
+</html>

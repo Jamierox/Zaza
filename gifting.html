@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gifting · Zaza</title>
+<meta name="description" content="Zaza perfume gifting for birthdays, festivals, Teacher's Day, weddings and corporate events. No minimum order. Personalised cards.">
+<meta name="theme-color" content="#5E0F1B">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Yellowtail&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/zaza.css">
+<script type="module" src="assets/js/pages/gifting.js"></script>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="script">A scent to give</div>
+        <h1>Gifts they'll <em>actually</em> remember.</h1>
+        <p>For celebrations, thank-yous and personal occasions. Mini bottles with a personalised card, from one gift to a hundred. No minimum order.</p>
+        <div class="btns"><a class="btn btn-primary" href="#enquire">Enquire about gifting</a><a class="btn btn-ghost" href="shop.html">Gift a single bottle</a></div>
+        <div class="trust"><span>No minimum order</span><span>Custom message cards</span><span>Corporate &amp; wedding favours</span></div>
+      </div>
+      <div class="hero-bottles">
+        <img src="assets/img/products/blossom.webp" alt="" width="300" height="360">
+        <img src="assets/img/products/vanille.webp" alt="" width="300" height="360">
+        <img src="assets/img/products/demigod.webp" alt="" width="300" height="360">
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <div class="steps">
+        <div class="step"><b>Tell us the occasion</b><p>Birthday, Bhaiphota, Rakhi, Diwali, Teacher's Day, wedding favours, team gifts…</p></div>
+        <div class="step"><b>Pick scents</b><p>Choose them yourself or let us curate a mix that suits your people.</p></div>
+        <div class="step"><b>Personalise</b><p>Your message and names on a printed Zaza card with every bottle.</p></div>
+        <div class="step"><b>We pack &amp; ship</b><p>To you, or straight to each recipient.</p></div>
+      </div>
+    </div>
+  </section>
+  <section id="enquire" style="padding-top:0">
+    <div class="wrap" style="max-width:720px">
+      <form class="card-box" data-form>
+        <h2 style="margin-bottom:6px">Gifting enquiry</h2>
+        <p class="muted" style="margin-bottom:18px">We reply within a day on WhatsApp or email.</p>
+        <div class="two">
+          <div class="field"><label for="gn">Your name</label><input id="gn" name="name" required autocomplete="name"></div>
+          <div class="field"><label for="gp">Mobile (WhatsApp)</label><input id="gp" name="phone" required inputmode="numeric" maxlength="10" autocomplete="tel-national"></div>
+        </div>
+        <div class="field"><label for="ge">Email</label><input id="ge" name="email" type="email" autocomplete="email"></div>
+        <div class="two">
+          <div class="field"><label for="go">Occasion</label><select id="go" name="occasion"><option>Birthday</option><option>Bhaiphota / Rakhi</option><option>Diwali / festive</option><option>Teacher's Day</option><option>Wedding favours</option><option>Corporate / team</option><option>Other</option></select></div>
+          <div class="field"><label for="gq">How many gifts?</label><input id="gq" name="qty" inputmode="numeric" placeholder="e.g. 1, 12, 150"></div>
+        </div>
+        <div class="field"><label for="gd">Needed by</label><input id="gd" name="date" type="date"></div>
+        <div class="field"><label for="gm">Anything else?</label><textarea id="gm" name="message" rows="3" placeholder="Scent preferences, budget per gift, card message…"></textarea></div>
+        <input class="hp" name="website" tabindex="-1" autocomplete="off">
+        <button class="btn btn-primary btn-block">Send enquiry</button>
+      </form>
+    </div>
+  </section>
+</main>
+</body>
+</html>

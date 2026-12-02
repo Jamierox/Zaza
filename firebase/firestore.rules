@@ -1,0 +1,93 @@
+rules_version = '2';
+// Zaza Firestore security rules.
+// Paste into Firebase console → Firestore Database → Rules → Publish.
+// If you change the admin email, also change ADMIN below AND assets/js/config.js.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isAdmin() {
+      return signedIn()
+        && request.auth.token.email == 'zazafragrancesconnect@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+    function isAnon() { return request.auth.token.firebase.sign_in_provider == 'anonymous'; }
+    function changedOnly(keys) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys); }
+    function str(v, max) { return v is string && v.size() <= max; }
+
+    // ── Customer profiles ───────────────────────────────────
+    match /users/{uid} {
+      allow read, delete: if (signedIn() && request.auth.uid == uid) || isAdmin();
+      allow create, update: if signedIn() && request.auth.uid == uid && !isAnon()
+        && request.resource.data.keys().hasOnly(['email', 'name', 'phone', 'addresses', 'wishlist', 'prefs', 'createdAt'])
+        && (!('addresses' in request.resource.data) || request.resource.data.addresses.size() <= 10)
+        && (!('wishlist' in request.resource.data) || request.resource.data.wishlist.size() <= 60);
+    }
+
+    // ── Orders (full details: owner + admin only) ───────────
+    match /orders/{id} {
+      allow create: if signedIn()
+        && id.matches('ZZ-[A-Z0-9]{8}')
+        && request.resource.data.keys().hasOnly(['id', 'uid', 'customer', 'address', 'items', 'subtotal', 'shipping', 'total',
+             'gift', 'giftNote', 'marketing', 'status', 'utr', 'tracking', 'pendingEmail', 'createdAt', 'updatedAt'])
+        && request.resource.data.id == id
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == 'awaiting_payment'
+        && request.resource.data.pendingEmail == 'placed'
+        && request.resource.data.utr == '' && request.resource.data.tracking == ''
+        && request.resource.data.items is list
+        && request.resource.data.items.size() > 0 && request.resource.data.items.size() <= 30
+        && request.resource.data.total is number && request.resource.data.total > 0
+        && request.resource.data.total == request.resource.data.subtotal + request.resource.data.shipping
+        && str(request.resource.data.customer.email, 120)
+        && str(request.resource.data.customer.phone, 15)
+        && str(request.resource.data.giftNote, 300);
+
+      allow read: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+
+      // customers may only submit their UPI reference; everything else is admin
+      allow update: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid
+        && resource.data.status in ['awaiting_payment', 'payment_submitted']
+        && request.resource.data.status == 'payment_submitted'
+        && request.resource.data.pendingEmail == 'utr'
+        && str(request.resource.data.utr, 30)
+        && changedOnly(['utr', 'status', 'pendingEmail', 'updatedAt']));
+
+      allow delete: if isAdmin();
+    }
+
+    // ── Public order status (no personal data) for Track page ─
+    match /orderStatus/{id} {
+      allow get: if true;
+      allow list: if isAdmin();
+      allow create: if signedIn()
+        && getAfter(/databases/$(database)/documents/orders/$(id)).data.uid == request.auth.uid
+        && request.resource.data.status == 'awaiting_payment';
+      allow update: if isAdmin() || (signedIn()
+        && getAfter(/databases/$(database)/documents/orders/$(id)).data.uid == request.auth.uid
+        && request.resource.data.status == 'payment_submitted'
+        && changedOnly(['status', 'updatedAt']));
+      allow delete: if isAdmin();
+    }
+
+    // ── Stock / site settings ───────────────────────────────
+    match /settings/{doc} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // ── Sign-ups and enquiries (write-only for the public) ──
+    match /subscribers/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['email', 'type', 'productId', 'source', 'createdAt'])
+        && str(request.resource.data.email, 120)
+        && request.resource.data.type in ['newsletter', 'restock'];
+      allow read, update, delete: if isAdmin();
+    }
+    match /enquiries/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['name', 'phone', 'email', 'occasion', 'qty', 'date', 'message', 'pendingEmail', 'createdAt'])
+        && str(request.resource.data.name, 80) && str(request.resource.data.phone, 15)
+        && str(request.resource.data.message, 1000);
+      allow read, update, delete: if isAdmin();
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "currency": "INR",
+  "collections": {
+    "her-era":    { "name": "Her Era",       "tagline": "Soft, sweet, a little dangerous.", "prices": { "20": 289, "50": 549, "100": 749 } },
+    "his-era":    { "name": "His Era",       "tagline": "Fresh starts and late nights.",    "prices": { "20": 289, "50": 549, "100": 749 } },
+    "more-moods": { "name": "More Moods",    "tagline": "Unisex. No rules, no labels.",     "prices": { "20": 289, "50": 549, "100": 749 } },
+    "prive":      { "name": "The Privé Edit","tagline": "Our most elevated pours. 100 ml only.", "prices": { "100": 899 } }
+  },
+  "vibes": {
+    "floral":   { "name": "Floral",       "words": ["Romantic", "Elegant", "Playful"] },
+    "fresh":    { "name": "Fresh",        "words": ["Effortless", "Energetic", "Clean"] },
+    "gourmand": { "name": "Gourmand",     "words": ["Indulgent", "Addictive", "Sweet"] },
+    "woody":    { "name": "Woody",        "words": ["Confident", "Grounded", "Deep"] },
+    "spicy":    { "name": "Warm & Spicy", "words": ["Mysterious", "Sensual", "Bold"] }
+  },
+  "occasions": {
+    "daily":  "Everyday",
+    "office": "Office",
+    "date":   "Date night",
+    "party":  "Party & clubbing",
+    "formal": "Weddings & formal",
+    "winter": "Winter evenings",
+    "active": "Gym, brunch & summer"
+  },
+  "moods": {
+    "fresh-effortless":    "Fresh & Effortless",
+    "sweet-addictive":     "Sweet & Addictive",
+    "clean-sophisticated": "Clean & Sophisticated",
+    "bold-mysterious":     "Bold & Mysterious",
+    "romantic-floral":     "Romantic & Floral",
+    "warm-sensual":        "Warm & Sensual"
+  },
+  "moodMap": {
+    "him": {
+      "fresh-effortless":    ["drift"],
+      "sweet-addictive":     ["snacc", "closer"],
+      "clean-sophisticated": ["horizon", "icon"],
+      "bold-mysterious":     ["old-money", "spiked"],
+      "romantic-floral":     ["breeze"],
+      "warm-sensual":        ["that-guy", "wingman"]
+    },
+    "her": {
+      "fresh-effortless":    ["that-girl", "kinetic"],
+      "sweet-addictive":     ["gelato"],
+      "clean-sophisticated": ["demigod", "unhinged"],
+      "bold-mysterious":     ["little-toxic", "bomb"],
+      "romantic-floral":     ["delulu", "blossom"],
+      "warm-sensual":        ["snacc", "psycho"]
+    }
+  },
+  "products": [
+    { "id": "blossom",      "name": "Blossom",      "collection": "her-era", "family": "White Floral",            "notes": ["Jasmine", "Tuberose", "Rangoon Creeper"],          "bestFor": "Weddings, office, dates",                      "vibes": ["floral"],              "occasions": ["formal", "office", "date"] },
+    { "id": "that-girl",    "name": "That Girl",    "collection": "her-era", "family": "Fruity Floral",           "notes": ["Fruity", "Fresh", "Floral"],                       "bestFor": "Daily wear, daytime hangouts, office, dates",  "vibes": ["fresh", "floral"],     "occasions": ["daily", "office", "date"], "bestseller": true },
+    { "id": "gelato",       "name": "Gelato",       "collection": "her-era", "family": "Nutty Gourmand",          "notes": ["Pistachio", "Hazelnut", "Marshmallow"],            "bestFor": "Weddings, office, dates",                      "vibes": ["gourmand"],            "occasions": ["formal", "office", "date"], "bestseller": true },
+    { "id": "little-toxic", "name": "Little Toxic", "collection": "her-era", "family": "Sweet, Spicy & Woody",    "notes": ["Almond", "Tuberose", "Tonka Bean"],                "bestFor": "Dinner dates, parties",                        "vibes": ["spicy", "gourmand"],   "occasions": ["date", "party"] },
+    { "id": "delulu",       "name": "Delulu",       "collection": "her-era", "family": "Sweet White Floral",      "notes": ["Pear Blossom", "Gardenia", "Brown Sugar"],         "bestFor": "Outings, dates, formal events",                "vibes": ["floral", "gourmand"],  "occasions": ["daily", "date", "formal"], "bestseller": true },
+    { "id": "psycho",       "name": "Psycho",       "collection": "her-era", "family": "Coffee & Vanilla",        "notes": ["Black Coffee", "Jasmine", "Vanilla"],              "bestFor": "Clubbing, night-outs",                         "vibes": ["gourmand", "spicy"],   "occasions": ["party"] },
+    { "id": "bomb",         "name": "Bomb",         "collection": "her-era", "family": "Cherry & Woody",          "notes": ["Dark Cherry", "Leather", "Smoked Woods"],          "bestFor": "Events, winter evenings",                      "vibes": ["woody", "spicy"],      "occasions": ["party", "winter", "formal"] },
+    { "id": "vanille",      "name": "Vanille",      "collection": "her-era", "family": "Creamy & Warm Vanilla",   "notes": ["Madagascar Vanilla", "Brown Sugar", "Warm Amber"], "bestFor": "Dates, weddings, formal events",               "vibes": ["gourmand"],            "occasions": ["date", "formal", "winter"], "bestseller": true },
+
+    { "id": "drift",        "name": "Drift",        "collection": "his-era", "family": "Marine & Aromatic",       "notes": ["Aromatic", "Marine", "Fresh Spicy"],               "bestFor": "Daily wear, gym, summer afternoons",           "vibes": ["fresh"],               "occasions": ["daily", "active"], "bestseller": true },
+    { "id": "horizon",      "name": "Horizon",      "collection": "his-era", "family": "Amber & Aromatic",        "notes": ["Amber", "Aromatic", "Powdery"],                    "bestFor": "Office, all-day wear",                         "vibes": ["woody"],               "occasions": ["office", "daily"] },
+    { "id": "old-money",    "name": "Old Money",    "collection": "his-era", "family": "Oud & Amber Wood",        "notes": ["Oud", "Woody", "Amber"],                           "bestFor": "Winter night-outs, formal events",             "vibes": ["woody", "spicy"],      "occasions": ["winter", "formal", "party"], "bestseller": true },
+    { "id": "that-guy",     "name": "That Guy",     "collection": "his-era", "family": "Spicy & Woody",           "notes": ["Aromatic", "Toffee", "Amberwood"],                 "bestFor": "Date nights, clubbing, evening outings",       "vibes": ["spicy", "woody"],      "occasions": ["date", "party"] },
+    { "id": "icon",         "name": "Icon",         "collection": "his-era", "family": "Citrus & Spicy",          "notes": ["Amber", "Aromatic", "Powdery"],                    "bestFor": "Parties, festive celebrations, office",        "vibes": ["fresh", "spicy"],      "occasions": ["party", "formal", "office"] },
+    { "id": "breeze",       "name": "Breeze",       "collection": "his-era", "family": "Aquatic & Woody",         "notes": ["Apple", "Plum", "Driftwood"],                      "bestFor": "Gym, office, parties",                         "vibes": ["fresh", "woody"],      "occasions": ["active", "office", "party"] },
+
+    { "id": "snacc",        "name": "Snacc",        "collection": "more-moods", "family": "Sweet, Warm & Spicy",  "notes": ["Cardamom", "Candied Chestnut", "Spicy"],           "bestFor": "Date nights, clubbing, evening outings",       "vibes": ["gourmand", "spicy"],   "occasions": ["date", "party"], "bestseller": true },
+    { "id": "wave",         "name": "Wave",         "collection": "more-moods", "family": "Fruity Aquatic",       "notes": ["Fruity", "Musk", "Aquatic"],                       "bestFor": "Casual outings, college, daytime hangouts",    "vibes": ["fresh"],               "occasions": ["daily", "active"] },
+    { "id": "kinetic",      "name": "Kinetic",      "collection": "more-moods", "family": "Zesty Citrus & Fruity","notes": ["Lemon", "Apricot", "Fig"],                         "bestFor": "Brunch, vacations, gym",                       "vibes": ["fresh"],               "occasions": ["active", "daily"] },
+    { "id": "green",        "name": "Green",        "collection": "more-moods", "family": "Forest & Floral",      "notes": ["Bergamot", "Casablanca Lily", "Ylang Ylang"],      "bestFor": "Workwear, daytime meetings, everyday elegance","vibes": ["floral", "fresh"],     "occasions": ["office", "daily"] },
+    { "id": "spiked",       "name": "Spiked",       "collection": "more-moods", "family": "Boozy, Spiced & Gourmand","notes": ["Warm Spicy", "Caramel", "Amber"],               "bestFor": "Winter nights, festive gatherings, special dinners", "vibes": ["spicy", "gourmand"], "occasions": ["winter", "party", "date"] },
+    { "id": "closer",       "name": "Closer",       "collection": "more-moods", "family": "Caramel Oud",          "notes": ["Caramel", "Saffron", "Oud"],                       "bestFor": "Evenings, festivities",                        "vibes": ["gourmand", "woody"],   "occasions": ["party", "formal", "winter"] },
+
+    { "id": "demigod",      "name": "Demigod",      "collection": "prive", "family": "Fresh & Musky",             "notes": ["Fresh", "Musky", "Aromatic"],                      "bestFor": "Elevated daily wear",                          "vibes": ["fresh"],               "occasions": ["daily", "office"], "forHer": true },
+    { "id": "unhinged",     "name": "Unhinged",     "collection": "prive", "family": "Fresh, Juicy, Clean",       "notes": ["Grapefruit", "Ginger", "Ambroxan"],                "bestFor": "Everyday wear, business casual",               "vibes": ["fresh"],               "occasions": ["daily", "office"] },
+    { "id": "wingman",      "name": "Wingman",      "collection": "prive", "family": "Pineapple & Woody",         "notes": ["Pineapple", "Birch Wood", "Oakmoss"],              "bestFor": "An all-season statement",                      "vibes": ["woody", "fresh"],      "occasions": ["date", "party", "formal"], "bestseller": true },
+    { "id": "brainrot",     "name": "Brainrot",     "collection": "prive", "family": "Sweet, Airy & Woody",       "notes": ["Airy Sweet", "Woody", "Amber"],                    "bestFor": "High-profile events, signature luxury wear",   "vibes": ["gourmand", "woody"],   "occasions": ["formal", "party"] }
+  ]
+}
