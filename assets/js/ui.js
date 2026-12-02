@@ -43,7 +43,7 @@ function renderChrome(active) {
   const links = NAV.map(([k, h, t]) => `<a href="${h}"${k === active ? ' aria-current="page"' : ''}>${t}</a>`).join('');
   document.body.insertAdjacentHTML('afterbegin', `
     ${isLive ? '' : '<div class="preview-banner">Preview mode: orders are confirmed with us on WhatsApp.</div>'}
-    <div class="announce">No minimum order on gifting · <a href="quiz.html">Not sure? Take the 30-second vibe quiz →</a></div>
+    <div class="announce">${CONFIG.shipping.freeShippingAbove != null ? `Free shipping on orders above ${inr(CONFIG.shipping.freeShippingAbove)} · ` : ''}<a href="quiz.html">Not sure? Take the vibe quiz →</a></div>
     <header class="header">
       <div class="wrap">
         <button class="icon-btn menu-btn" aria-label="Menu" aria-expanded="false" data-menu>${ICON.menu}</button>
@@ -118,7 +118,10 @@ export function renderCart() {
       </div>
       <div style="text-align:right"><b style="font-family:var(--sans);font-size:15px">${inr(l.price * l.qty)}</b><br><button class="rm" data-rm data-id="${l.id}" data-size="${l.size}">Remove</button></div>
     </div>`).join('');
+  const free = CONFIG.shipping.freeShippingAbove;
+  const gap = free != null ? free - t.subtotal : 0;
   foot.innerHTML = `
+    ${free != null ? `<div class="ship-meter"><span>${gap > 0 ? `Add <b>${inr(gap)}</b> more for free shipping` : 'You\'ve unlocked <b>free shipping</b> ✦'}</span><i style="width:${Math.min(100, (t.subtotal / free) * 100)}%"></i></div>` : ''}
     <div class="totals"><div><span>Subtotal</span><span>${inr(t.subtotal)}</span></div>
     <div><span>Shipping</span><span>${t.shipping ? inr(t.shipping) : 'Free'}</span></div>
     <div class="grand"><span>Total</span><span>${inr(t.total)}</span></div></div>

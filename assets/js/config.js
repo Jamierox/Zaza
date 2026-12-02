@@ -11,7 +11,7 @@ export const CONFIG = {
   cod: false, // the brochure says "No COD"
 
   // Shipping charged per order, in ₹. Set freeShippingAbove to null to always charge.
-  shipping: { fee: 0, freeShippingAbove: null },
+  shipping: { fee: 60, freeShippingAbove: 999 },
 
   // Contact
   whatsapp: '918961885952',             // country code + number, no "+"

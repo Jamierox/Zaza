@@ -81,7 +81,7 @@ button.chip[aria-pressed=true],a.chip.on{background:var(--ink);color:var(--bg);b
 .hero p{margin:16px 0 26px;color:var(--muted);font-size:18px;max-width:44ch}
 .hero .btns{display:flex;gap:12px;flex-wrap:wrap}
 .hero-bottles{display:flex;justify-content:center;align-items:flex-end;min-height:240px}
-.hero-bottles img{width:31%;filter:drop-shadow(0 22px 22px rgba(42,31,28,.2));animation:float 6s ease-in-out infinite}
+.hero-bottles img{width:31%;height:auto;filter:drop-shadow(0 22px 22px rgba(42,31,28,.2));animation:float 6s ease-in-out infinite}
 .hero-bottles img:nth-child(2){width:40%;margin:0 -5%;position:relative;z-index:1;animation-delay:-2s}
 .hero-bottles img:nth-child(3){animation-delay:-4s}
 @keyframes float{50%{transform:translateY(-8px)}}
@@ -193,8 +193,8 @@ button.chip[aria-pressed=true],a.chip.on{background:var(--ink);color:var(--bg);b
 .info details[open] summary::after{content:"–"}
 .info details p,.info details ul{margin-top:10px;color:var(--muted);font-size:15px}
 .info ul{padding-left:18px}
-.sticky-buy{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;transform:translateY(110%);transition:transform .25s}
-.sticky-buy.show{transform:none}
+.sticky-buy{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;transform:translateY(110%);transition:transform .25s,visibility .25s;visibility:hidden}
+.sticky-buy.show{transform:none;visibility:visible}
 .sticky-buy .btn{flex:1}
 @media(min-width:860px){.sticky-buy{display:none}}
 
@@ -230,11 +230,14 @@ button.chip[aria-pressed=true],a.chip.on{background:var(--ink);color:var(--bg);b
 .line small{display:block;color:var(--muted)}
 .line .qty button{width:30px;height:32px;font-size:16px}
 .line .rm{font-size:12px;color:var(--muted);text-decoration:underline;margin-top:4px}
+/* free-shipping progress: grey track drawn as background, gold fill as <i> */
+.ship-meter{font-size:13px;display:grid;gap:6px;background:linear-gradient(var(--line),var(--line)) bottom/100% 5px no-repeat}
+.ship-meter i{display:block;height:5px;border-radius:3px;background:var(--gold)}
 .totals{display:grid;gap:6px;font-size:15px}
 .totals div{display:flex;justify-content:space-between}
 .totals .grand{font-size:18px;font-weight:700;padding-top:6px;border-top:1px solid var(--line)}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:var(--pill);font-size:14px;z-index:80;transition:transform .25s;max-width:calc(100% - 32px);text-align:center}
-.toast.show{transform:translate(-50%,0)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:var(--pill);font-size:14px;z-index:80;transition:transform .25s,opacity .25s,visibility .25s;max-width:calc(100% - 32px);text-align:center;opacity:0;visibility:hidden;pointer-events:none}
+.toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
 .modal{position:fixed;inset:0;z-index:70;display:none;place-items:center;padding:16px}
 .modal.open{display:grid}
 .modal .card-box{width:min(460px,100%);position:relative;max-height:90vh;overflow:auto}
