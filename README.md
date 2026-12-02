@@ -2,7 +2,7 @@
 
 Storefront for Zaza fragrances. It's a static site on GitHub Pages: no build step, ₹0/month.
 
-**Live:** https://jamierox.github.io/Zaza/ · **Admin:** `/admin.html` · **Setup guide:** [docs/SETUP.md](docs/SETUP.md)
+**Live:** https://jamierox.github.io/Zaza/ · **Admin:** `/admin.html` · **Owner setup:** [docs/SETUP.md](docs/SETUP.md) · **Developers start here:** [DEVELOPER.md](DEVELOPER.md)
 
 ## What's inside
 | Page | Purpose |
